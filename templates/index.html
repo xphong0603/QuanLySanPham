@@ -6,9 +6,27 @@
     <title>Website quản lý sản phẩm</title>
 </head>
 <body>
-    <h1>Đây là trang chủ</h1>
-    <p>Chào mừng bạn đến với website của tôi!</p>
-    <h2>abcd</h2>
-    <h1>KIEM TRA 999999</h1>
+    <h1>Danh sách sản phẩm</h1>
+    {% for sp, gia in san_pham.items() %}
+        <p>{{sp}}:{{gia}}</p>
+    {% endfor %}
+
+    <h2>Thống kê kho hàng</h2>
+
+    <p>Số loại sản phẩm:{{so_loai}}</p>
+    <p>Số hàng còn là: {{tong_hang}}</p>
+
+    {% if tong_hang > 10 %}
+        <p>Còn hàng!</p>
+    {% elif tong_hang > 0 %}
+        <p>Còn ít hàng</p>
+    {% else %}
+        <p>Hết hàng</p>
+    {% endif %}
+
+
+
+
+
 </body>
 </html>
